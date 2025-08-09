@@ -26,7 +26,8 @@ from upload_helper import upload_file_and_get_url
 
 
 SENSEVOICE_MODEL_PATH = "iic/SenseVoiceSmall"
-DASHSCOPE_API_KEY = ""
+# Ensure you have set the environment variable DASHSCOPE_API_KEY
+DASHSCOPE_API_KEY = os.environ.get("DASHSCOPE_API_KEY", "your_dashscope_api_key_here")
 
 prompt_state = {"prompt": None}
 chat_messages = []
@@ -360,15 +361,6 @@ def process_audio(audio, state: AppState):
         "tts_s": round(t_tts,3),
         "anim_s": round(t_anim,3)
     })
-    
-    # os.remove(input_audio_file)
-    # resp_video = "/tmp/resp_a7573576.mp4"
-    # resp_video_bytes = open("/tmp/resp_a7573576.mp4","rb").read()
-
-    
-    # resp_video_path = f"/tmp/resp_{uniq}.mp4"
-    # with open(resp_video_path, "wb") as f:
-    #     f.write(resp_video_bytes)
 
     audio_update = gr.update(value=output_mp3_path)
     return state.conversation, state, final_video_path, audio_update
@@ -441,11 +433,6 @@ with gr.Blocks(theme=theme, js=js) as demo:
                 inputs=None,
                 outputs=processed_video
             )
-    # resp2 = resp1.then(
-    #     resume_idle_after, 
-    #     [state, duration_state], 
-    #     [processed_video]
-    # )
 
     reset = resp2.then(start_recording_user, [state], [input_audio]).then(
         lambda state: state, state, state, js=js_reset

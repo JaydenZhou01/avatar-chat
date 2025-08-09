@@ -26,7 +26,7 @@ from upload_helper import upload_file_and_get_url
 
 
 SENSEVOICE_MODEL_PATH = "iic/SenseVoiceSmall"
-DASHSCOPE_API_KEY = "sk-b88541561c6f46e19c60efb6e44d3321"
+DASHSCOPE_API_KEY = ""
 
 prompt_state = {"prompt": None}
 chat_messages = []
